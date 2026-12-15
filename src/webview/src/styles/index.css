@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+
+  --cs-bg-light: #f8fafc;
+  --cs-bg-dark: #0f141c;
+  --cs-surface-light: #ffffff;
+  --cs-surface-dark: #161d27;
+  --cs-surface-alt-light: #f1f5f9;
+  --cs-surface-alt-dark: #1d2633;
+  --cs-border-light: #e2e8f0;
+  --cs-border-dark: #273244;
+  --cs-text-light: #0f172a;
+  --cs-text-dark: #e6edf3;
+  --cs-muted-light: #64748b;
+  --cs-muted-dark: #8b9bb4;
+  --cs-input-light: #ffffff;
+  --cs-input-dark: #101620;
+  --cs-accent-light: #0284c7;
+  --cs-accent-dark: #38bdf8;
+  --cs-accent-text-light: #ffffff;
+  --cs-accent-text-dark: #082f49;
+
+  --cs-bg: var(--vscode-sideBar-background, var(--cs-bg-light));
+  --cs-surface: var(--vscode-editor-background, var(--cs-surface-light));
+  --cs-surface-alt: var(--vscode-editorWidget-background, var(--cs-surface-alt-light));
+  --cs-border: var(--vscode-panel-border, var(--cs-border-light));
+  --cs-text: var(--vscode-foreground, var(--cs-text-light));
+  --cs-muted: var(--vscode-descriptionForeground, var(--cs-muted-light));
+  --cs-input: var(--vscode-input-background, var(--cs-input-light));
+  --cs-accent: var(--vscode-button-background, var(--cs-accent-light));
+  --cs-accent-text: var(--vscode-button-foreground, var(--cs-accent-text-light));
+  --cs-danger: var(--vscode-errorForeground, #f43f5e);
+  --cs-warn: var(--vscode-editorWarning-foreground, #f59e0b);
+  --cs-success: var(--vscode-testing-iconPassed, #10b981);
+
+  --cs-scroll-track: transparent;
+  --cs-scroll-thumb: rgba(128, 140, 160, 0.35);
+  scrollbar-color: var(--cs-scroll-thumb) var(--cs-scroll-track);
+  accent-color: var(--cs-accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cs-bg: var(--vscode-sideBar-background, var(--cs-bg-dark));
+    --cs-surface: var(--vscode-editor-background, var(--cs-surface-dark));
+    --cs-surface-alt: var(--vscode-editorWidget-background, var(--cs-surface-alt-dark));
+    --cs-border: var(--vscode-panel-border, var(--cs-border-dark));
+    --cs-text: var(--vscode-foreground, var(--cs-text-dark));
+    --cs-muted: var(--vscode-descriptionForeground, var(--cs-muted-dark));
+    --cs-input: var(--vscode-input-background, var(--cs-input-dark));
+    --cs-accent: var(--vscode-button-background, var(--cs-accent-dark));
+    --cs-accent-text: var(--vscode-button-foreground, var(--cs-accent-text-dark));
+  }
+}
+
+:root[data-theme='dark'],
+body.vscode-dark {
+  color-scheme: dark;
+  --cs-bg: var(--vscode-sideBar-background, var(--cs-bg-dark));
+  --cs-surface: var(--vscode-editor-background, var(--cs-surface-dark));
+  --cs-surface-alt: var(--vscode-editorWidget-background, var(--cs-surface-alt-dark));
+  --cs-border: var(--vscode-panel-border, var(--cs-border-dark));
+  --cs-text: var(--vscode-foreground, var(--cs-text-dark));
+  --cs-muted: var(--vscode-descriptionForeground, var(--cs-muted-dark));
+  --cs-input: var(--vscode-input-background, var(--cs-input-dark));
+  --cs-accent: var(--vscode-button-background, var(--cs-accent-dark));
+  --cs-accent-text: var(--vscode-button-foreground, var(--cs-accent-text-dark));
+}
+
+:root[data-theme='light'],
+body.vscode-light {
+  color-scheme: light;
+  --cs-bg: var(--vscode-sideBar-background, var(--cs-bg-light));
+  --cs-surface: var(--vscode-editor-background, var(--cs-surface-light));
+  --cs-surface-alt: var(--vscode-editorWidget-background, var(--cs-surface-alt-light));
+  --cs-border: var(--vscode-panel-border, var(--cs-border-light));
+  --cs-text: var(--vscode-foreground, var(--cs-text-light));
+  --cs-muted: var(--vscode-descriptionForeground, var(--cs-muted-light));
+  --cs-input: var(--vscode-input-background, var(--cs-input-light));
+  --cs-accent: var(--vscode-button-background, var(--cs-accent-light));
+  --cs-accent-text: var(--vscode-button-foreground, var(--cs-accent-text-light));
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--cs-bg);
+  color: var(--cs-text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@supports not (scrollbar-color: auto) {
+  * {
+    scrollbar-width: auto;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--cs-scroll-thumb);
+    border-radius: 4px;
+  }
+  *::-webkit-scrollbar-track {
+    background: var(--cs-scroll-track);
+  }
+}
+
+/* Highlight.js token theme harmonized for dark & light developer surfaces */
+.hljs {
+  color: #e2e8f0;
+  background: transparent;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal,
+.hljs-section,
+.hljs-link {
+  color: #7dd3fc;
+}
+.hljs-function .hljs-title,
+.hljs-title.function_,
+.hljs-title.class_ {
+  color: #a5b4fc;
+}
+.hljs-string,
+.hljs-attr,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+  color: #86efac;
+}
+.hljs-number,
+.hljs-meta,
+.hljs-built_in {
+  color: #fcd34d;
+}
+.hljs-comment,
+.hljs-quote {
+  color: #64748b;
+  font-style: italic;
+}
+.hljs-deletion {
+  color: #fda4af;
+}

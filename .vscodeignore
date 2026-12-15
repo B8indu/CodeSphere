@@ -1,0 +1,13 @@
+.vscode/**
+src/**
+tests/**
+docs/**
+node_modules/**
+tsconfig*.json
+vite.config.ts
+esbuild.config.mjs
+vitest.config.ts
+tailwind.config.cjs
+postcss.config.cjs
+.env*
+*.vsix

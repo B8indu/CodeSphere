@@ -1,0 +1,222 @@
+{
+  "name": "codesphere-ai",
+  "displayName": "CodeSphere AI",
+  "description": "Original open-source AI coding assistant for VS Code supporting local Ollama models and cloud AI providers.",
+  "version": "0.1.0",
+  "publisher": "codesphere-ai",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "AI",
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "ai",
+    "coding-assistant",
+    "ollama",
+    "openai",
+    "gemini",
+    "anthropic",
+    "autocomplete",
+    "code-review",
+    "agent"
+  ],
+  "icon": "assets/codesphere-logo.png",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "scripts": {
+    "build": "npm run build:extension && npm run build:webview",
+    "build:extension": "node esbuild.config.mjs",
+    "build:webview": "vite build",
+    "watch:extension": "node esbuild.config.mjs --watch",
+    "watch:webview": "vite build --watch",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.webview.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "package": "npm run build && npx @vscode/vsce package"
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codesphere",
+          "title": "CodeSphere AI",
+          "icon": "assets/sidebar-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "codesphere": [
+        {
+          "type": "webview",
+          "id": "codesphere.sidebarView",
+          "name": "CodeSphere AI"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "codesphere.openSidebar",
+        "title": "CodeSphere AI: Open Sidebar"
+      },
+      {
+        "command": "codesphere.newChat",
+        "title": "CodeSphere AI: New Chat",
+        "icon": "$(add)"
+      },
+      {
+        "command": "codesphere.explainCode",
+        "title": "CodeSphere AI: Explain Selected Code"
+      },
+      {
+        "command": "codesphere.generateCode",
+        "title": "CodeSphere AI: Generate Code"
+      },
+      {
+        "command": "codesphere.inlineEdit",
+        "title": "CodeSphere AI: Inline Edit Selection"
+      },
+      {
+        "command": "codesphere.debugDiagnostics",
+        "title": "CodeSphere AI: Debug Current File Errors"
+      },
+      {
+        "command": "codesphere.reviewFile",
+        "title": "CodeSphere AI: Review Current File"
+      },
+      {
+        "command": "codesphere.reviewGitChanges",
+        "title": "CodeSphere AI: Review Git Changes"
+      },
+      {
+        "command": "codesphere.toggleCompletion",
+        "title": "CodeSphere AI: Toggle Inline Code Completion"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "submenu": "codesphere.editorSubmenu",
+          "group": "navigation"
+        }
+      ],
+      "codesphere.editorSubmenu": [
+        {
+          "command": "codesphere.explainCode",
+          "when": "editorHasSelection",
+          "group": "1_understand"
+        },
+        {
+          "command": "codesphere.inlineEdit",
+          "when": "editorHasSelection",
+          "group": "2_modify"
+        },
+        {
+          "command": "codesphere.generateCode",
+          "when": "editorTextFocus",
+          "group": "2_modify"
+        },
+        {
+          "command": "codesphere.debugDiagnostics",
+          "when": "editorTextFocus",
+          "group": "3_analyze"
+        },
+        {
+          "command": "codesphere.reviewFile",
+          "when": "editorTextFocus",
+          "group": "3_analyze"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "codesphere.newChat",
+          "when": "view == codesphere.sidebarView",
+          "group": "navigation"
+        }
+      ]
+    },
+    "submenus": [
+      {
+        "id": "codesphere.editorSubmenu",
+        "label": "CodeSphere AI"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "codesphere.inlineEdit",
+        "key": "ctrl+shift+i",
+        "mac": "cmd+shift+i",
+        "when": "editorTextFocus && editorHasSelection"
+      },
+      {
+        "command": "codesphere.openSidebar",
+        "key": "ctrl+shift+l",
+        "mac": "cmd+shift+l"
+      }
+    ],
+    "configuration": {
+      "title": "CodeSphere AI",
+      "properties": {
+        "codesphere.inlineCompletion.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable AI inline ghost-text code completions."
+        },
+        "codesphere.inlineCompletion.debounceMs": {
+          "type": "number",
+          "default": 350,
+          "minimum": 100,
+          "maximum": 2000,
+          "description": "Debounce delay in milliseconds before requesting inline completion."
+        },
+        "codesphere.context.maxFiles": {
+          "type": "number",
+          "default": 12,
+          "minimum": 1,
+          "maximum": 40,
+          "description": "Maximum number of relevant workspace files to include in AI context."
+        },
+        "codesphere.context.maxCharsPerFile": {
+          "type": "number",
+          "default": 12000,
+          "minimum": 1000,
+          "maximum": 50000,
+          "description": "Maximum characters read per workspace file for context."
+        },
+        "codesphere.telemetry.enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Telemetry is disabled by default and not collected by CodeSphere AI."
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "diff": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/diff": "^7.0.0",
+    "@types/node": "^22.10.5",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.1",
+    "@types/vscode": "^1.90.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "esbuild": "^0.24.2",
+    "highlight.js": "^11.11.1",
+    "lucide-react": "^0.469.0",
+    "marked": "^15.0.6",
+    "postcss": "^8.4.49",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.11",
+    "vitest": "^3.0.5"
+  }
+}
